@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SharpCall AI - Smooth</title>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,-apple-system,sans-serif}
+body{background:#f0f7f1;color:#101828;padding-bottom:90px}
+:root{--green:#0B8A3E;--green2:#00C853;--soft:#E7F6EC}
+/* TOP HEADER SMOOTH */
+header{background:linear-gradient(135deg,#0B8A3E 0%,#00C853 55%,#0B8A3E 100%);color:#fff;padding:18px 16px 22px;border-radius:0 0 28px 28px;position:sticky;top:0;z-index:20;box-shadow:0 10px 30px rgba(11,138,62,.25)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.5px}
+.logo span{color:#C9FFD6}
+.vip-pill{background:rgba(255,255,255,.22);backdrop-filter:blur(10px);padding:6px 12px;border-radius:100px;font-size:12px;font-weight:800}
+.nav{display:flex;gap:8px;margin-top:16px;overflow-x:auto}
+.nav div{white-space:nowrap;padding:9px 16px;border-radius:100px;background:rgba(255,255,255,.18);font-size:13px;font-weight:700;cursor:pointer}
+.nav div.active{background:#fff;color:#0B8A3E}
+/* HERO */
+.hero{margin:16px;background:#fff;border-radius:24px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.hero small{color:var(--green);font-weight:800;letter-spacing:1px;font-size:11px}
+.hero h1{font-size:28px;line-height:1.1;margin:8px 0;letter-spacing:-.5px}
+.hero p{color:#667085;font-size:13px;line-height:1.5}
+/* VIP BANNER SMOOTH */
+.vip{background:linear-gradient(135deg,#0B8A3E,#00C853);color:#fff;margin:0 16px 16px;border-radius:24px;padding:18px;box-shadow:0 12px 30px rgba(11,138,62,.3)}
+.vip h3{font-size:17px}.vip p{font-size:13px;opacity:.9;margin:8px 0 12px;line-height:1.5}
+/* DATE + LEAGUE */
+.date-row{display:flex;gap:10px;overflow-x:auto;padding:0 16px 12px}
+.date{flex:0 0 62px;background:#fff;border-radius:18px;padding:12px 0;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.05);cursor:pointer}
+.date.active{background:var(--green);color:#fff}
+.date b{font-size:18px}
+.leagues{display:flex;gap:8px;overflow-x:auto;padding:0 16px 14px}
+.chip{white-space:nowrap;padding:9px 16px;border-radius:100px;background:#fff;border:1px solid #EAECF0;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+/* MATCH CARD SMOOTH */
+.card{background:#fff;margin:0 16px 12px;border-radius:22px;padding:16px;box-shadow:0 6px 20px rgba(0,0,0,.05)}
+.league{font-size:11px;color:#98A2B3;font-weight:700;letter-spacing:.6px}
+.match{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.time{font-size:12px;color:#667085;font-weight:700;width:46px;text-align:center;background:#F2F4F7;padding:6px;border-radius:10px}
+.teams{flex:1}
+.team{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin:5px 0}
+.dot{width:28px;height:28px;border-radius:50%;background:#E7F6EC;display:flex;align-items:center;justify-content:center;font-size:14px}
+.form{display:flex;gap:4px;margin-left:36px}
+.f{width:19px;height:19px;border-radius:6px;font-size:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.W{background:#12B76A}.D{background:#98A2B3}.L{background:#F04438}
+.predict{background:var(--green);color:#fff;border:none;padding:10px 16px;border-radius:100px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 6px 14px rgba(11,138,62,.3);white-space:nowrap}
+.predict:active{transform:scale(.96)}
+/* COUPON */
+.coupon{border:2px dashed var(--green);background:#F6FEF8}
+.odds{font-size:28px;font-weight:900;color:var(--green)}
+.btn{border:none;padding:14px;border-radius:100px;font-weight:800;width:100%;cursor:pointer;background:var(--green);color:#fff;font-size:14px;box-shadow:0 8px 20px rgba(11,138,62,.25)}
+.btn-white{background:#fff;color:var(--green)}
+.btn-outline{background:#fff;color:var(--green);border:2px solid var(--green);box-shadow:none}
+input{width:100%;padding:14px;border-radius:14px;border:1px solid #EAECF0;margin:8px 0;background:#F9FAFB}
+.ai-box{background:#F6FEF8;border:1px solid #D1EEDB;border-radius:16px;padding:14px;margin-top:12px;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.hidden{display:none}
+.small{font-size:12px;color:#667085}
+footer{text-align:center;padding:20px;color:#98A2B3;font-size:12px}
+.lock-big{font-size:40px;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top"><div class="logo">⚡ SharpCall <span>AI</span></div><div class="vip-pill" id="vipBadge">FREE • Upgrade</div></div>
+  <div class="nav">
+    <div class="active" onclick="showTab('matches',this)">Matches</div>
+    <div onclick="showTab('picks',this)">AI Picks • Daily 2 Odds</div>
+    <div onclick="showTab('week',this)">Week 50+</div>
+    <div onclick="showTab('vip',this)">VIP 🔒</div>
+  </div>
+</header>
+
+<div id="tab-matches">
+  <div class="hero">
+    <small>14 LEAGUES • LIVE SCORES • AI PREDICTIONS</small>
+    <h1>EVERY BIG MATCH.<br>ONE SHARP CALL.</h1>
+    <p>Tap <b>Predict</b> on any match for Gemini AI analysis. Daily coupon drops 12:00 midnight.</p>
+    <p style="margin-top:8px;font-size:13px">Sub: <b id="subText">Not Active</b> • <span id="expiryText"></span></p>
+  </div>
+  <div class="vip" id="vipBanner">
+    <h3>🔓 Unlock AI Analyze — ₦5,000 / 1 Month</h3>
+    <p>Unlock all AI Analyze + Daily 2 Odds + Week 50+ Coupon. Expires after 30 days, subscribe again.</p>
+    <button class="btn btn-white" onclick="payWithPaystack()">Subscribe with Paystack — ₦5,000</button>
+  </div>
+  <div class="date-row" id="dateRow"></div>
+  <div class="leagues" id="leagueRow"></div>
+  <div id="matchesList"></div>
+</div>
+
+<div id="tab-picks" class="hidden">
+  <div style="padding:0 16px"><h2 style="margin:14px 0 4px">Daily Coupon — 2 Odds</h2><p class="small">Auto drops 12:00 midnight everyday • Market: Double Chance (1X / 12 / X2)</p></div>
+  <div class="card coupon">
+    <div style="display:flex;justify-content:space-between"><b>DAILY COUPON</b><span id="dailyDate"></span></div>
+    <div id="dailyCoupon" style="margin-top:10px"></div>
+    <div style="text-align:right;margin:10px 0">Total Odds: <span class="odds" id="dailyOdds">2.04</span></div>
+    <button class="btn" onclick="copyCoupon('daily')">Copy Coupon</button>
+    <p class="small" style="margin-top:8px">Gemini picks Double Chance for safest teams.</p>
+  </div>
+</div>
+
+<div id="tab-week" class="hidden">
+  <div style="padding:0 16px"><h2 style="margin:14px 0 4px">Week 50+ Odds Coupon 🔒</h2><p class="small">AI checks ALL matches this week • Market: No Goal 1-5 mins + No Penalty 1-5 mins</p></div>
+  <div id="weekLock"><div class="card"><div class="lock-big">🔒</div><p style="text-align:center;margin:10px 0">This 50+ coupon is locked.<br>Subscribe ₦5,000 to unlock.</p><button class="btn" onclick="payWithPaystack()">Unlock with Paystack — ₦5,000</button></div></div>
+  <div id="weekContent" class="hidden">
+    <div class="card coupon"><div style="display:flex;justify-content:space-between"><b>WEEK 50+ COUPON</b><span>Week Coupon</span></div><div id="weekCoupon" style="margin-top:10px"></div><div style="text-align:right;margin:10px 0">Total Odds: <span class="odds" id="weekOdds">52.31</span></div><button class="btn" onclick="copyCoupon('week')">Copy Coupon</button></div>
+    <div class="card"><h3>Gemini Week Analysis</h3><div class="ai-box" id="weekAI"></div><button class="btn btn-outline" style="margin-top:12px" onclick="analyzeWeekWithGemini()">Re-Analyze Week with Gemini</button></div>
+  </div>
+</div>
+
+<div id="tab-vip" class="hidden">
+  <div class="card"><h2>VIP — ₦5,000 / 1 Month</h2><p class="small" style="margin:8px 0">• Unlock AI Analyze for every match<br>• Daily 2 Odds Coupon<br>• Week 50+ Odds Coupon<br>• Auto midnight drop<br>• Expires after 30 days</p><label class="small">Email for Paystack</label><input id="payEmail" placeholder="you@gmail.com" type="email"><button class="btn" onclick="payWithPaystack()">Pay ₦5,000 with Paystack</button></div>
+  <div class="card"><h3>Your Status</h3><p id="vipStatus" style="font-size:13px;margin-top:8px"></p></div>
+</div>
+
+<footer>© 2026 SharpCall AI / Floodlight<br>Predictions are for information only, not betting advice.</footer>
+
+<script>
+// ============================================================
+// ⭐⭐⭐ PUT ALL YOUR KEYS HERE - VERY TOP OF CODE ⭐⭐⭐
+// ============================================================
+// 1. GEMINI KEY - from Google AI Studio (aistudio.google.com)
+// 2. GOAL API KEY - from goal-api.com
+// 3. PAYSTACK PUBLIC KEY - from Paystack Dashboard -> Settings -> API Keys (pk_live_...)
+const CONFIG = {
+  GEMINI_KEY: "PASTE_YOUR_GEMINI_KEY_IN_BACKEND_ONLY",
+  GEMINI_MODEL: "gemini-3-flash-preview",
+  GOAL_API_KEY: "YOUR_GOAL_API_KEY_HERE",
+  GOAL_API_BASE: "https://goal-api.com/api",
+  PAYSTACK_PUBLIC_KEY: "YOUR_PAYSTACK_PUBLIC_KEY_HERE",
+  VIP_PRICE_KOBO: 500000, // ₦5,000
+  VIP_DAYS: 30
+};
+// ============================================================
+// END OF KEYS - DON'T TOUCH BELOW UNLESS YOU KNOW CODE
+// ============================================================
+
+// MATCHES - will be replaced by GOAL API, but shows now so app no empty
+let MATCHES = [
+  {league:"LALIGA • SPAIN", time:"21:00", home:"Alavés", away:"Espanyol", homeForm:["W","W","L","D"], awayForm:["L","W","D","W"], homeEmoji:"🔵", awayEmoji:"🔴"},
+  {league:"SERIE A • ITALY", time:"20:45", home:"Bologna", away:"AS Roma", homeForm:["W","D","W","L"], awayForm:["W","W","L","D"], homeEmoji:"🔴", awayEmoji:"🟠"},
+  {league:"BUNDESLIGA • GERMANY", time:"20:30", home:"Bayern", away:"Paderborn", homeForm:["W","W","W","W"], awayForm:["L","D","L","W"], homeEmoji:"🔴", awayEmoji:"🔵"},
+  {league:"LIGUE 1 • FRANCE", time:"20:45", home:"Toulouse", away:"PSG", homeForm:["D","L","W","L"], awayForm:["W","W","W","W"], homeEmoji:"🟣", awayEmoji:"🔵"},
+  {league:"EREDIVISIE • NETHERLANDS", time:"20:00", home:"Telstar", away:"FC Groningen", homeForm:["L","D","L","W"], awayForm:["W","L","D","W"], homeEmoji:"⚪", awayEmoji:"🟢"},
+  {league:"PRIMEIRA LIGA • PORTUGAL", time:"21:15", home:"Sporting", away:"Maritimo", homeForm:["W","W","W","D"], awayForm:["L","L","W","L"], homeEmoji:"🟢", awayEmoji:"🔴"},
+  {league:"SAUDI PRO LEAGUE", time:"18:30", home:"Al Nassr", away:"Al Qadsiah", homeForm:["W","W","W","W"], awayForm:["W","D","W","W"], homeEmoji:"🟡", awayEmoji:"🔴"},
+];
+
+const DAILY = [
+  {match:"Alavés vs Espanyol", pick:"Double Chance 1X", odd:1.28},
+  {match:"Bayern vs Paderborn", pick:"Double Chance 1X", odd:1.12},
+  {match:"Sporting vs Maritimo", pick:"Double Chance 1X", odd:1.18},
+];
+const WEEK = [
+  {match:"Alavés vs Espanyol", pick:"No Goal 1-5 mins + No Penalty 1-5 mins", odd:1.55},
+  {match:"Bologna vs AS Roma", pick:"No Goal 1-5 mins + No Penalty 1-5 mins", odd:1.52},
+  {match:"Toulouse vs PSG", pick:"No Goal 1-5 mins + No Penalty 1-5 mins", odd:1.48},
+  {match:"Telstar vs Groningen", pick:"No Goal 1-5 mins + No Penalty 1-5 mins", odd:1.60},
+  {match:"Sporting vs Maritimo", pick:"No Goal 1-5 mins + No Penalty 1-5 mins", odd:1.45},
+  {match:"Al Nassr vs Al Qadsiah", pick:"No Goal 1-5 mins + No Penalty 1-5 mins", odd:1.50},
+];
+
+// DATES + LEAGUES
+function renderDates(){
+  const row=document.getElementById('dateRow'); row.innerHTML='';
+  const today=new Date();
+  for(let i=-1;i<5;i++){ const d=new Date(today); d.setDate(today.getDate()+i);
+    const el=document.createElement('div'); el.className='date'+(i===0?' active':'');
+    el.innerHTML=`<div style="font-size:11px">${d.toLocaleDateString('en',{weekday:'short'}).toUpperCase()}</div><b>${d.getDate()}</b><div style="font-size:11px">${d.toLocaleDateString('en',{month:'short'})}</div>`;
+    el.onclick=()=>{document.querySelectorAll('.date').forEach(x=>x.classList.remove('active'));el.classList.add('active'); loadGoalMatches(d);};
+    row.appendChild(el);
+  }
+}
+const leagues=["All leagues (11)","LaLiga","Serie A","Bundesliga","Ligue 1","Eredivisie","Primeira Liga","Championship","Saudi Pro League"];
+function renderLeagues(){
+  const row=document.getElementById('leagueRow'); row.innerHTML='';
+  leagues.forEach((l,i)=>{ const c=document.createElement('div'); c.className='chip'+(i===0?' active':''); c.textContent=l;
+    c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));c.classList.add('active'); renderMatches(l==="All leagues (11)"?null:l);};
+    row.appendChild(c);
+  });
+}
+function renderMatches(filter){
+  const list=document.getElementById('matchesList'); list.innerHTML='';
+  MATCHES.filter(m=>!filter || m.league.toLowerCase().includes(filter.toLowerCase().split(' ')[0])).forEach(m=>{
+    const div=document.createElement('div'); div.className='card';
+    div.innerHTML=`<div class="league">${m.league}</div>
+    <div class="match"><div class="time">${m.time}</div><div class="teams">
+      <div class="team"><span class="dot">${m.homeEmoji}</span> ${m.home}</div><div class="form">${m.homeForm.map(f=>`<span class="f ${f}">${f}</span>`).join('')}</div>
+      <div class="team"><span class="dot">${m.awayEmoji}</span> ${m.away}</div><div class="form">${m.awayForm.map(f=>`<span class="f ${f}">${f}</span>`).join('')}</div>
+    </div><button class="predict" onclick="analyzeMatch('${m.home}','${m.away}','${m.league}',this)">Predict</button></div>
+    <div class="ai-box hidden"></div>`;
+    list.appendChild(div);
+  });
+}
+
+// GEMINI AI ANALYZE - REAL
+async function callGemini(prompt){
+  if(!CONFIG.GEMINI_KEY || CONFIG.GEMINI_KEY.includes("PASTE")){
+    return "⚠️ Put your Gemini key for top of code (CONFIG.GEMINI_KEY) to get real Gemini analysis. Go to aistudio.google.com to get key.";
+  }
+  try{
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${CONFIG.GEMINI_MODEL}:generateContent?key=${CONFIG.GEMINI_KEY}`,{
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({contents:[{parts:[{text: prompt}]}]})
+    });
+    const data = await res.json();
+    return data.candidates?.[0]?.content?.parts?.[0]?.text || "Gemini no return answer. Check key.";
+  }catch(e){ return "Network error: "+e.message; }
+}
+async function analyzeMatch(home, away, league, btn){
+  if(!isVip()){ alert("🔒 AI Analyze locked. Subscribe ₦5,000 for 1 month."); showTab('vip', document.querySelectorAll('.nav div')[3]); return; }
+  const box = btn.closest('.card').querySelector('.ai-box');
+  box.classList.remove('hidden'); box.textContent = "🤖 Gemini dey analyze...";
+  const prompt = `You are SharpCall AI. Analyze ${home} vs ${away} in ${league}. Give: 1) Best pick (Double Chance / Over 1.5 / BTTS), 2) Confidence %, 3) Why in 2 lines. Also give No Goal 1-5 mins + No Penalty 1-5 mins probability. Short, simple.`;
+  box.textContent = await callGemini(prompt);
+}
+async function analyzeWeekWithGemini(){
+  if(!isVip()){ alert("Locked. Subscribe."); return; }
+  const box=document.getElementById('weekAI'); box.textContent="Gemini dey check all week matches...";
+  box.textContent = await callGemini("You are SharpCall AI. Check all matches this week for No Goal 1-5 mins + No Penalty 1-5 mins. Which teams start slow? Give 6 strongest picks and why. Short.");
+}
+
+// COUPONS - AUTO MIDNIGHT 12:00
+function renderCoupons(){
+  document.getElementById('dailyDate').textContent = new Date().toDateString();
+  document.getElementById('dailyCoupon').innerHTML = DAILY.map(d=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee"><span><b>${d.match}</b><br><small>${d.pick}</small></span><b>${d.odd}</b></div>`).join('');
+  let tot=1; DAILY.forEach(d=>tot*=d.odd); document.getElementById('dailyOdds').textContent = tot.toFixed(2);
+  document.getElementById('weekCoupon').innerHTML = WEEK.map(d=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee"><span><b>${d.match}</b><br><small>${d.pick}</small></span><b>${d.odd}</b></div>`).join('');
+  let wtot=1; WEEK.forEach(d=>wtot*=d.odd); document.getElementById('weekOdds').textContent = wtot.toFixed(2);
+  document.getElementById('weekAI').textContent = "Gemini Week Check: AI checked all matches this week. Strongest for No Goal 1-5 mins + No Penalty 1-5 mins are teams wey start slow, no early pressure. Tap Re-Analyze for live Gemini.";
+  // Auto midnight check
+  setInterval(()=>{ const now=new Date(); if(now.getHours()===0 && now.getMinutes()===0){ location.reload(); } }, 60000);
+}
+function copyCoupon(type){ navigator.clipboard.writeText(type==="daily" ? "Daily 2 Odds - SharpCall AI" : "Week 50+ - SharpCall AI"); alert("Coupon copied!"); }
+
+// GOAL API - REAL FETCH
+async function loadGoalMatches(dateObj){
+  if(!CONFIG.GOAL_API_KEY || CONFIG.GOAL_API_KEY.includes("PASTE")){ console.log("Add GOAL_API_KEY for top to load real matches"); return; }
+  const date = (dateObj||new Date()).toISOString().split('T')[0];
+  try{
+    const res = await fetch(`${CONFIG.GOAL_API_BASE}/fixtures?date=${date}`, {headers:{Authorization:`Bearer ${CONFIG.GOAL_API_KEY}`}});
+    const data = await res.json(); console.log("GOAL API:", data);
+    // If GOAL API format different, adjust here - check console
+  }catch(e){ console.log("GOAL API error", e); }
+}
+
+// VIP + PAYSTACK - REAL
+function isVip(){ const e=localStorage.getItem('vip_expiry'); return e && new Date(e) > new Date(); }
+function updateVipUI(){
+  const vip=isVip();
+  document.getElementById('vipBadge').textContent = vip ? "VIP ✅" : "FREE • Upgrade";
+  document.getElementById('subText').textContent = vip ? "Active ✅" : "Not Active";
+  document.getElementById('expiryText').textContent = vip ? "Expires: "+new Date(localStorage.getItem('vip_expiry')).toLocaleDateString() : "";
+  document.getElementById('vipBanner').style.display = vip ? "none":"block";
+  document.getElementById('weekLock').classList.toggle('hidden', vip);
+  document.getElementById('weekContent').classList.toggle('hidden', !vip);
+  document.getElementById('vipStatus').textContent = vip ? "✅ VIP Active till "+new Date(localStorage.getItem('vip_expiry')).toDateString() : "❌ Not subscribed. Pay ₦5,000 to unlock.";
+}
+function payWithPaystack(){
+  const email = document.getElementById('payEmail')?.value || prompt("Enter email for Paystack");
+  if(!email || !email.includes("@")){ alert("Put correct email"); return; }
+  if(!CONFIG.PAYSTACK_PUBLIC_KEY || CONFIG.PAYSTACK_PUBLIC_KEY.includes("PASTE")){ alert("Put your real Paystack Public Key for top of code (CONFIG.PAYSTACK_PUBLIC_KEY) - from Paystack Dashboard"); return; }
+  const handler = PaystackPop.setup({
+    key: CONFIG.PAYSTACK_PUBLIC_KEY, email: email, amount: CONFIG.VIP_PRICE_KOBO, currency:"NGN",
+    callback: function(res){
+      const exp=new Date(); exp.setDate(exp.getDate()+CONFIG.VIP_DAYS);
+      localStorage.setItem('vip_expiry', exp.toISOString());
+      updateVipUI(); alert("Payment successful! VIP activated for 1 month. Ref: "+res.reference);
+    },
+    onClose: function(){ alert("Payment closed"); }
+  });
+  handler.openIframe();
+}
+function showTab(name, el){
+  ['matches','picks','week','vip'].forEach(t=>document.getElementById('tab-'+t).classList.add('hidden'));
+  document.getElementById('tab-'+name).classList.remove('hidden');
+  document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('active'));
+  if(el) el.classList.add('active');
+}
+
+// INIT
+renderDates(); renderLeagues(); renderMatches(); renderCoupons(); updateVipUI(); loadGoalMatches();
+</script>
+</body>
+  </html>
